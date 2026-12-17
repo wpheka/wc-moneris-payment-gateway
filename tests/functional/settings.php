@@ -119,7 +119,8 @@ $wpheka_moneris_t_saved = wpheka_moneris_t_option();
 wpheka_moneris_t_check( 'title keeps quotes and apostrophes', "Card (O'Reilly \"test\")" === $wpheka_moneris_t_saved['title'], wpheka_moneris_t_dump( $wpheka_moneris_t_saved['title'] ) );
 wpheka_moneris_t_check( 'store ID is trimmed as WooCommerce trims it', 'monca99999' === $wpheka_moneris_t_saved['store_id'], wpheka_moneris_t_dump( $wpheka_moneris_t_saved['store_id'] ) );
 wpheka_moneris_t_check( 'API token keeps a backslash', 'New\\Token' === $wpheka_moneris_t_saved['api_token'], wpheka_moneris_t_dump( $wpheka_moneris_t_saved['api_token'] ) );
-wpheka_moneris_t_check( 'description: script removed, allowed HTML kept', 'Pay alert(1)<em>now</em>' === $wpheka_moneris_t_saved['description'], wpheka_moneris_t_dump( $wpheka_moneris_t_saved['description'] ) );
+// WordPress 7.2 kses drops a script element's contents too; older versions keep the text.
+wpheka_moneris_t_check( 'description: script removed, allowed HTML kept', in_array( $wpheka_moneris_t_saved['description'], array( 'Pay <em>now</em>', 'Pay alert(1)<em>now</em>' ), true ), wpheka_moneris_t_dump( $wpheka_moneris_t_saved['description'] ) );
 wpheka_moneris_t_check( 'Pro keys untouched by a free save', 'pro-cad-store' === $wpheka_moneris_t_saved['store_id_cad'] && 'pro-cad-token' === $wpheka_moneris_t_saved['api_token_cad'] );
 // What was saved is shown back unchanged, and saving it again changes nothing.
 wpheka_moneris_t_round_trip();

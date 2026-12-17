@@ -2,7 +2,7 @@
 Contributors: akshayaswaroop, wpheka
 Tags: moneris, woocommerce, payment gateway, credit card, canada
 Requires at least: 4.9
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 3.10.0
 License: GPLv3
